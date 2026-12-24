@@ -12,14 +12,16 @@ All paths below are relative to `src/main/java/com/shahn/reminders/` (main) or `
 
 ## 1. Overview
 
-| Member | Brief role | Area | Works in wave |
-|---|---|---|---|
-| **M2** | Domain builder A | `Biller`, `Bill` | 1 |
-| **M3** | Domain builder B + **Test lead** | outcome records, `InMemoryRepository`, shared test helpers | 1 |
-| **M4** | Service builder A | loading the CSV files, `message()` | 2 |
-| **M5** | Service builder B | `decide()` | 2 |
-| **M1** | Team lead + integration | batch `run()`, `App`, README, submission | 3 |
-| **M6** | Concurrency / I/O builder | Part 4 parallel biller checks | 4 |
+| Member | Name | GitHub | Brief role | Area | Works in wave |
+|---|---|---|---|---|---|
+| **M2** | Mohamed Khalifa | @bn-khalifa | Domain builder A | `Biller`, `Bill` | 1 |
+| **M3** | Mohamed Ashraf | @MohamedAshraf19940 | Domain builder B + **Test lead** | outcome records, `InMemoryRepository`, shared test helpers | 1 |
+| **M4** | Mostafa Hesham | @Mostafa-Hesham1 | Service builder A | loading the CSV files, `message()` | 2 |
+| **M5** | Mohamed Mostafa | @MuhamedMustafaRa | Service builder B | `decide()` | 2 |
+| **M1** | Mohammed Nosayer | @MohammedRamy2431 | Team lead + integration | batch `run()`, `App`, README, submission | 3 |
+| **M6** | Mohamed Gamal | @mohamedelajour | Concurrency / I/O builder | Part 4 parallel biller checks | 4 |
+
+Repository: https://github.com/MohammedRamy2431/shahn-reminders
 
 ---
 
