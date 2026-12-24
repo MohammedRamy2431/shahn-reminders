@@ -1,0 +1,11 @@
+customerId,name,phone,optedOut
+C-01,Mostafa Adel,01000000101,false
+C-02,Aya Samir,01000000102,false
+C-03,Karim Nabil,01000000103,false
+C-04,Nour Hassan,01000000104,true
+C-05,Omar Fathy,,false
+C-06,Salma Youssef,01000000106,false
+C-07,Hany Lotfy,01000000107,false
+C-08,Mona Ali,01000000108,false
+C-09,Tarek Zaki,01000000109,false
+C-10,Dina Mahmoud,01000000110,false
