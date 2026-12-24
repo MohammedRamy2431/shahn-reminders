@@ -24,7 +24,7 @@ The full spec, rules and expected results are in **[docs/PROJECT_SPEC.md](docs/P
 1. **Waves.** Wave 1 (M2, M3) → wave 2 (M4, M5) → wave 3 (M1) → wave 4 (M6). Start coding against someone's types only after their PR is merged.
 2. **Signatures are decided by whoever comes first.** Your PR description ends with a **"Signatures for downstream"** section (public records/methods others will use). The next member uses them as they are. Need a change? Ask the owner.
 3. **Branch → PR → review → merge.** Never push to `main`. Your reviewer is the member who builds on your work:
-   M2→M5 · M3→M4 · M4→M1 · M5→M3 · M1→M6 · M6→M2. M3 confirms `mvn test` is green, then M1 merges.
+   M2→M5 · M3→M4 · M4→M1 · M5→M3 · M1→M6 · M6→M2. GitHub Actions runs `mvn test` on every PR (the **mvn test** check must be green), M3 confirms, then M1 merges.
 4. **Stay in your files.** In `ReminderService.java`, touch only your own method. Do not edit `CsvFiles`, `FakeBillerGateway`, `NightReport`, the notifiers, `Customer`, `Payment`, `Repository` or `data/`.
 5. **Rules that are graded:** money is `long` piastres (never `double`); time only via the `Clock` (never `LocalDate.now()` without it); `Optional` instead of null; every switch over `BillOutcome` uses patterns and has **no `default`**; exact names from the brief.
 6. **Tests:** JUnit 5, fixed `Clock`, a `Notifier` lambda that records messages (use M3's `TestSupport`). At least 2 tests each.
