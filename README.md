@@ -3,18 +3,18 @@
 We are rebuilding Shahn's nightly bill-reminder batch in modern Java 21. It reads `data/*.csv`, decides how every bill ends tonight (2026-12-20, Cairo), sends reminders and prints a night report.
 Everything here is fictional: customers, phone numbers and bills.
 
-**Repository:** _link goes here_ · **Deadline:** Sun 27 Dec 2026, 11:59 PM Cairo
+**Repository:** https://github.com/MohammedRamy2431/shahn-reminders · **Deadline:** Sun 27 Dec 2026, 11:59 PM Cairo
 
 ## Team and who does what
 
-| Member | Name | Role | You build (branch) | Wave |
+| Member | Name (GitHub) | Role | You build (branch) | Wave |
 |---|---|---|---|---|
-| M1 | _name_ | Team lead + integration | `ReminderService.run()`, `App.java`, `NightBatchTest`, README, submission (`part2/run-app`) | 3 |
-| M2 | _name_ | Domain builder A | `Biller`, `Bill`, `BillerTest`, `BillTest` (`part1/biller-bill`) | 1 |
-| M3 | _name_ | Domain builder B + Test lead | 5 outcome records in `BillOutcome`, `InMemoryRepository`, `InMemoryRepositoryTest`, `TestSupport` (`part1/outcomes-repo`) | 1 |
-| M4 | _name_ | Service builder A | `DataLoader` (CSV loading + rejected lines), `ReminderService.message()`, `DataLoaderTest`, `MessageTest` (`part2/loading-messages`) | 2 |
-| M5 | _name_ | Service builder B | `ReminderService.decide()`, `ReminderServiceTest` (`part2/decide`) | 2 |
-| M6 | _name_ | Concurrency builder | `BillerChecks` (virtual threads), hook in `run()`, `BillerChecksTest` (`part4/biller-checks`) | 4 |
+| M1 | Mohammed Nosayer ([@MohammedRamy2431](https://github.com/MohammedRamy2431)) | Team lead + integration | `ReminderService.run()`, `App.java`, `NightBatchTest`, README, submission (`part2/run-app`) | 3 |
+| M2 | Mohamed Khalifa ([@bn-khalifa](https://github.com/bn-khalifa)) | Domain builder A | `Biller`, `Bill`, `BillerTest`, `BillTest` (`part1/biller-bill`) | 1 |
+| M3 | Mohamed Ashraf ([@MohamedAshraf19940](https://github.com/MohamedAshraf19940)) | Domain builder B + Test lead | 5 outcome records in `BillOutcome`, `InMemoryRepository`, `InMemoryRepositoryTest`, `TestSupport` (`part1/outcomes-repo`) | 1 |
+| M4 | Mostafa Hesham ([@Mostafa-Hesham1](https://github.com/Mostafa-Hesham1)) | Service builder A | `DataLoader` (CSV loading + rejected lines), `ReminderService.message()`, `DataLoaderTest`, `MessageTest` (`part2/loading-messages`) | 2 |
+| M5 | Mohamed Mostafa ([@MuhamedMustafaRa](https://github.com/MuhamedMustafaRa)) | Service builder B | `ReminderService.decide()`, `ReminderServiceTest` (`part2/decide`) | 2 |
+| M6 | Mohamed Gamal ([@mohamedelajour](https://github.com/mohamedelajour)) | Concurrency builder | `BillerChecks` (virtual threads), hook in `run()`, `BillerChecksTest` (`part4/biller-checks`) | 4 |
 
 The exact files each person touches, the schedule and the demo split are in **[docs/TEAM_PLAN.md](docs/TEAM_PLAN.md)**.
 The full spec, rules and expected results are in **[docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md)**.
