@@ -1,29 +1,51 @@
 package com.shahn.reminders.domain;
 
+import java.util.Locale;
 import java.util.Optional;
 
 /**
  * The billers Shahn collects for.
- * TODO Part 1: give every constant its display name, grace days and late fee (README.md, "Billers"),
- * keep them in final fields set by a constructor, and implement the methods below.
  */
 public enum Biller {
-    ELECTRICITY, WATER, GAS, INTERNET, MOBILE;
+    ELECTRICITY("Electricity", 3, 3000L),
+    WATER("Water", 5, 1500L),
+    GAS("Gas", 3, 2000L),
+    INTERNET("Internet", 0, 2500L),
+    MOBILE("Mobile", 0, 1000L);
+
+    private final String displayName;
+    private final int graceDays;
+    private final long lateFeePiastres;
+
+    Biller(String displayName, int graceDays, long lateFeePiastres) {
+        this.displayName = displayName;
+        this.graceDays = graceDays;
+        this.lateFeePiastres = lateFeePiastres;
+    }
 
     public String displayName() {
-        throw new UnsupportedOperationException("TODO Part 1");
+        return displayName;
     }
 
     public int graceDays() {
-        throw new UnsupportedOperationException("TODO Part 1");
+        return  graceDays;
     }
 
     public long lateFeePiastres() {
-        throw new UnsupportedOperationException("TODO Part 1");
+        return  lateFeePiastres;
     }
 
     /** " electricity " and "ELECTRICITY" give ELECTRICITY; "ELECTRICTY" gives Optional.empty(). It never throws. */
     public static Optional<Biller> fromCode(String code) {
-        throw new UnsupportedOperationException("TODO Part 1");
+        if(code == null || code.isBlank()) return Optional.empty();
+
+        String value = code.trim().toUpperCase(Locale.ROOT);
+
+        for(Biller biller : Biller.values()){
+            if(biller.name().equalsIgnoreCase(value))
+                return Optional.of(biller);
+        }
+
+        return Optional.empty();
     }
 }
