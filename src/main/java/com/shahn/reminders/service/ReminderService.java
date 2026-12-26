@@ -82,8 +82,31 @@ public class ReminderService {
         return new BillOutcome.NotDue(bill);
     }
 
-    /** TODO Part 2: the text for an outcome that needs a reminder (README.md, "Messages"): a switch with patterns, and text blocks. */
+    /** Only due-soon and overdue bills need a reminder. */
     public String message(BillOutcome outcome) {
-        throw new UnsupportedOperationException("TODO Part 2");
+        return switch (outcome) {
+            case BillOutcome.DueSoon(var bill, var daysLeft, var feeDate) -> {
+                String whenDue = "today";
+                if (daysLeft == 1) {
+                    whenDue = "in 1 day";
+                } else if (daysLeft > 1) {
+                    whenDue = "in " + daysLeft + " days";
+                }
+                yield """
+                        Shahn: your %s bill %s of %s EGP is due %s.
+                        Pay by %s to avoid a %s EGP late fee.""".formatted(
+                        bill.biller().displayName(), bill.billId(), NightReport.egp(bill.amountPiastres()),
+                        whenDue, feeDate, NightReport.egp(bill.biller().lateFeePiastres()));
+            }
+            case BillOutcome.Overdue(var bill, var daysLate, var fee) -> """
+                    Shahn: your %s bill %s of %s EGP is %d days late.
+                    A late fee of %s EGP applies. Pay in the Shahn app today.""".formatted(
+                    bill.biller().displayName(), bill.billId(), NightReport.egp(bill.amountPiastres()),
+                    daysLate, NightReport.egp(fee));
+            case BillOutcome.Paid paid -> "";
+            case BillOutcome.PaidLate paidLate -> "";
+            case BillOutcome.Skipped skipped -> "";
+            case BillOutcome.NotDue notDue -> "";
+        };
     }
 }
