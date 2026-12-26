@@ -2,11 +2,10 @@ package com.shahn.reminders.service;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 
-import com.shahn.reminders.domain.Bill;
-import com.shahn.reminders.domain.BillOutcome;
-import com.shahn.reminders.domain.Customer;
-import com.shahn.reminders.domain.Payment;
+import com.shahn.reminders.domain.*;
 import com.shahn.reminders.gateway.BillerGateway;
 import com.shahn.reminders.notify.Notifier;
 import com.shahn.reminders.repo.Repository;
@@ -34,9 +33,53 @@ public class ReminderService {
         return LocalDate.now(clock);
     }
 
-    /** TODO Part 2: the rules in README.md, "Deciding a bill", in that order. */
     public BillOutcome decide(Bill bill) {
-        throw new UnsupportedOperationException("TODO Part 2");
+        Biller biller = bill.biller();
+        LocalDate feeDate = bill.dueDate()
+                .plusDays(biller.graceDays());
+
+        Optional<Payment> paymentOpt = payments.findById(bill.billId());
+
+        if (paymentOpt.isPresent()){
+            Payment payment = paymentOpt.get();
+
+            if (payment.paidOn().isAfter(feeDate)){
+                return new BillOutcome.PaidLate(bill, payment.paidOn(), payment.channel(), biller.lateFeePiastres());
+            }
+            else {
+                return new BillOutcome.Paid(bill, payment.paidOn(), payment.channel());
+            }
+        }
+
+        Optional<Customer> customerOpt = customers.findById(bill.customerId());
+
+        if (customerOpt.isEmpty()){
+            return new BillOutcome.Skipped(bill, "unknown customer");
+        }
+        Customer customer = customerOpt.get();
+        if (customer.optedOut()) {
+            return new BillOutcome.Skipped(bill, "opted out");
+        }
+        if (!customer.hasPhone()) {
+            return new BillOutcome.Skipped(bill, "no phone");
+        }
+
+        LocalDate today = runDate();
+        if (today.isAfter(feeDate)) {
+
+            long daysLate = ChronoUnit.DAYS.between(
+                    bill.dueDate(), today
+            );
+
+            return new BillOutcome.Overdue(bill, daysLate, biller.lateFeePiastres());
+        }
+
+        long daysLeft = ChronoUnit.DAYS.between(today, feeDate);
+        if (daysLeft <= 3) {
+            return new BillOutcome.DueSoon(bill, daysLeft, feeDate);
+        }
+
+        return new BillOutcome.NotDue(bill);
     }
 
     /** TODO Part 2: the text for an outcome that needs a reminder (README.md, "Messages"): a switch with patterns, and text blocks. */
