@@ -13,7 +13,7 @@ Everything here is fictional: customers, phone numbers and bills.
 | M2 | Mohamed Khalifa ([@bn-khalifa](https://github.com/bn-khalifa)) | Domain builder A | `Biller`, `Bill`, `BillerTest`, `BillTest` (`part1/biller-bill`) | 1 |
 | M3 | Mohamed Ashraf ([@MohamedAshraf19940](https://github.com/MohamedAshraf19940)) | Domain builder B + Test lead | 5 outcome records in `BillOutcome`, `InMemoryRepository`, `InMemoryRepositoryTest`, `TestSupport` (`part1/outcomes-repo`) | 1 |
 | M4 | Mostafa Hesham ([@Mostafa-Hesham1](https://github.com/Mostafa-Hesham1)) | Service builder A | `DataLoader` (CSV loading + rejected lines), `ReminderService.message()`, `DataLoaderTest`, `MessageTest` (`part2/loading-messages`) | 2 |
-| M5 | Mohamed Mostafa ([@MuhamedMustafaRa](https://github.com/MuhamedMustafaRa)) | Service builder B | `ReminderService.decide()`, `ReminderServiceTest` (`part2/decide`) | 2 |
+| M5 | Mohamed Mostafa ([@MuhamedMustafaRa](https://github.com/MuhamedMustafaRa); commits also as [@MuhammedMustafa12](https://github.com/MuhammedMustafa12)) | Service builder B | `ReminderService.decide()`, `ReminderServiceTest` (`part2/decide`) | 2 |
 
 The exact files each person touches, the schedule and the demo split are in **[docs/TEAM_PLAN.md](docs/TEAM_PLAN.md)**.
 The full spec, rules and expected results are in **[docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md)**.
@@ -40,7 +40,7 @@ Full history: https://github.com/MohammedRamy2431/shahn-reminders/pulls?q=is%3Ap
 | [#2](https://github.com/MohammedRamy2431/shahn-reminders/pull/2) | Setup: GitHub Actions runs `mvn test` on every PR | M1 Mohammed Nosayer | none (repo setup) | n/a | Merged 24 Dec by M1 |
 | [#3](https://github.com/MohammedRamy2431/shahn-reminders/pull/3) | Part 1: `Biller`, `Bill` + tests | M2 Mohamed Khalifa | M5 Mohamed Mostafa | Approved 25 Dec | Merged 25 Dec by M1 |
 | [#4](https://github.com/MohammedRamy2431/shahn-reminders/pull/4) | Part 1: outcome records, `InMemoryRepository`, `TestSupport` | M3 Mohamed Ashraf | M4 Mostafa Hesham | Approved 25 Dec | Merged 26 Dec by M1 |
-| [#5](https://github.com/MohammedRamy2431/shahn-reminders/pull/5) | Part 2: `decide()` + tests | M5 Mohamed Mostafa | M3 Mohamed Ashraf | Approved 26 Dec | Merged 26 Dec by M3 |
+| [#5](https://github.com/MohammedRamy2431/shahn-reminders/pull/5) | Part 2: `decide()` + tests | M5 Mohamed Mostafa (PR from @MuhamedMustafaRa, commit from @MuhammedMustafa12) | M3 Mohamed Ashraf | Approved 26 Dec | Merged 26 Dec by M3 |
 | [#6](https://github.com/MohammedRamy2431/shahn-reminders/pull/6) | Part 2: CSV loading, `message()` + tests | M4 Mostafa Hesham | M1 Mohammed Nosayer | Approved 27 Dec | Merged 27 Dec by M1 |
 | [#7](https://github.com/MohammedRamy2431/shahn-reminders/pull/7) | Part 2 + Part 4: `run()`, `App`, `BillerChecks` + tests | M1 Mohammed Nosayer | M2 Mohamed Khalifa | Approved 27 Dec | Merged 27 Dec by M2 |
 Every PR had to pass the **mvn test** check before merging; `main` needs 1 approval and accepts no direct pushes.
