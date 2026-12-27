@@ -42,8 +42,7 @@ Full history: https://github.com/MohammedRamy2431/shahn-reminders/pulls?q=is%3Ap
 | [#4](https://github.com/MohammedRamy2431/shahn-reminders/pull/4) | Part 1: outcome records, `InMemoryRepository`, `TestSupport` | M3 Mohamed Ashraf | M4 Mostafa Hesham | Approved 25 Dec | Merged 26 Dec by M1 |
 | [#5](https://github.com/MohammedRamy2431/shahn-reminders/pull/5) | Part 2: `decide()` + tests | M5 Mohamed Mostafa | M3 Mohamed Ashraf | Approved 26 Dec | Merged 26 Dec by M3 |
 | [#6](https://github.com/MohammedRamy2431/shahn-reminders/pull/6) | Part 2: CSV loading, `message()` + tests | M4 Mostafa Hesham | M1 Mohammed Nosayer | Approved 27 Dec | Merged 27 Dec by M1 |
-| [#7](https://github.com/MohammedRamy2431/shahn-reminders/pull/7) | Part 2 + Part 4: `run()`, `App`, `BillerChecks` + tests | M1 Mohammed Nosayer | M2 Mohamed Khalifa | Requested | Open |
-
+| [#7](https://github.com/MohammedRamy2431/shahn-reminders/pull/7) | Part 2 + Part 4: `run()`, `App`, `BillerChecks` + tests | M1 Mohammed Nosayer | M2 Mohamed Khalifa | Approved 27 Dec | Merged 27 Dec by M2 |
 Every PR had to pass the **mvn test** check before merging; `main` needs 1 approval and accepts no direct pushes.
 
 ## Done means
