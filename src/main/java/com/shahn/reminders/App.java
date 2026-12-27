@@ -5,6 +5,12 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
+import com.shahn.reminders.gateway.FakeBillerGateway;
+import com.shahn.reminders.notify.ConsoleNotifier;
+import com.shahn.reminders.service.DataLoader;
+import com.shahn.reminders.service.NightReport;
+import com.shahn.reminders.service.ReminderService;
+
 /**
  * Shahn's nightly reminder batch.
  * Run it from IntelliJ, or in a terminal: mvn -q compile exec:java
@@ -19,8 +25,13 @@ public class App {
         Clock clock = Clock.fixed(runDate.atStartOfDay(CAIRO).toInstant(), CAIRO);
         System.out.println("Shahn night batch · data folder " + data.toAbsolutePath() + " · run date " + LocalDate.now(clock));
 
-        // TODO Part 2: load customers.csv, bills.csv and payments.csv into repositories (reject bad bill lines with a reason),
-        //              build a ReminderService with this clock, a Notifier and a FakeBillerGateway(data.resolve("biller_open.csv")),
-        //              run it, and print the NightReport.
+        DataLoader.Batch batch = DataLoader.load(data);
+        var service = new ReminderService(batch.customers(), batch.payments(), clock,
+                new ConsoleNotifier(), new FakeBillerGateway(data.resolve("biller_open.csv")));
+        NightReport report = service.run(batch.bills(), batch.linesRead(), batch.rejectedLines());
+
+        report.rejectedLines().forEach(System.out::println);
+        System.out.println();
+        System.out.println(report.print());
     }
 }
