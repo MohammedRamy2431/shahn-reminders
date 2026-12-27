@@ -29,6 +29,23 @@ The full spec, rules and expected results are in **[docs/PROJECT_SPEC.md](docs/P
 6. **Tests:** JUnit 5, fixed `Clock`, a `Notifier` lambda that records messages (use M3's `TestSupport`). At least 2 tests each.
 7. **Commits:** small, with meaningful messages, e.g. `Add Overdue message template`.
 
+## Pull requests and reviews
+
+Every member's work went in through a pull request reviewed by a teammate (state as of 27 Dec 2026).
+Full history: https://github.com/MohammedRamy2431/shahn-reminders/pulls?q=is%3Apr
+
+| PR | Part | Author | Reviewed by | Review | State |
+|---|---|---|---|---|---|
+| [#1](https://github.com/MohammedRamy2431/shahn-reminders/pull/1) | Setup: team roster and repo link | M1 Mohammed Nosayer | none (repo setup) | n/a | Merged 24 Dec by M1 |
+| [#2](https://github.com/MohammedRamy2431/shahn-reminders/pull/2) | Setup: GitHub Actions runs `mvn test` on every PR | M1 Mohammed Nosayer | none (repo setup) | n/a | Merged 24 Dec by M1 |
+| [#3](https://github.com/MohammedRamy2431/shahn-reminders/pull/3) | Part 1: `Biller`, `Bill` + tests | M2 Mohamed Khalifa | M5 Mohamed Mostafa | Approved 25 Dec | Merged 25 Dec by M1 |
+| [#4](https://github.com/MohammedRamy2431/shahn-reminders/pull/4) | Part 1: outcome records, `InMemoryRepository`, `TestSupport` | M3 Mohamed Ashraf | M4 Mostafa Hesham | Approved 25 Dec | Merged 26 Dec by M1 |
+| [#5](https://github.com/MohammedRamy2431/shahn-reminders/pull/5) | Part 2: `decide()` + tests | M5 Mohamed Mostafa | M3 Mohamed Ashraf | Approved 26 Dec | Merged 26 Dec by M3 |
+| [#6](https://github.com/MohammedRamy2431/shahn-reminders/pull/6) | Part 2: CSV loading, `message()` + tests | M4 Mostafa Hesham | M1 Mohammed Nosayer | Approved 27 Dec | Merged 27 Dec by M1 |
+| [#7](https://github.com/MohammedRamy2431/shahn-reminders/pull/7) | Part 2 + Part 4: `run()`, `App`, `BillerChecks` + tests | M1 Mohammed Nosayer | M2 Mohamed Khalifa | Requested | Open |
+
+Every PR had to pass the **mvn test** check before merging; `main` needs 1 approval and accepts no direct pushes.
+
 ## Done means
 `mvn -q compile exec:java` prints:
 ```
