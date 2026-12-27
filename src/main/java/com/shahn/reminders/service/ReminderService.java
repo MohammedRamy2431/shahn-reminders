@@ -117,11 +117,12 @@ public class ReminderService {
      * linesRead and rejectedLines come from the loader and go into the report as they are.
      */
     public NightReport run(List<Bill> bills, int linesRead, List<String> rejectedLines) {
-        List<BillOutcome> outcomes = bills.stream().map(this::decide).toList();
+        List<BillOutcome> decided = bills.stream().map(this::decide).toList();
 
-        // Part 4 (M6) hook: check the DueSoon/Overdue bills with the gateway here, replace closed bills
-        // with Paid(bill, runDate(), "BRANCH") in the same order, and set billerCheckTime to the measured time.
-        Duration billerCheckTime = Duration.ZERO;
+        // Part 4: ask the billers about every DueSoon/Overdue bill in parallel; closed bills become Paid (BRANCH).
+        BillerChecks.Result checks = BillerChecks.check(decided, gateway, runDate());
+        List<BillOutcome> outcomes = checks.outcomes();
+        Duration billerCheckTime = checks.took();
 
         int paid = 0, paidLate = 0, dueSoon = 0, overdue = 0, skipped = 0, notDue = 0, remindersSent = 0;
         long lateFeesPiastres = 0;
