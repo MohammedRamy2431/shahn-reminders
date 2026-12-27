@@ -9,26 +9,42 @@ Everything here is fictional: customers, phone numbers and bills.
 
 | Member | Name (GitHub) | Role | You build (branch) | Wave |
 |---|---|---|---|---|
-| M1 | Mohammed Nosayer ([@MohammedRamy2431](https://github.com/MohammedRamy2431)) | Team lead + integration | `ReminderService.run()`, `App.java`, `NightBatchTest`, README, submission (`part2/run-app`) | 3 |
+| M1 | Mohammed Nosayer ([@MohammedRamy2431](https://github.com/MohammedRamy2431)) | Team lead + integration + Concurrency builder | `ReminderService.run()`, `App.java`, `BillerChecks` (virtual threads), `NightBatchTest`, `BillerChecksTest`, README, submission (`part2/run-app`) | 3 |
 | M2 | Mohamed Khalifa ([@bn-khalifa](https://github.com/bn-khalifa)) | Domain builder A | `Biller`, `Bill`, `BillerTest`, `BillTest` (`part1/biller-bill`) | 1 |
 | M3 | Mohamed Ashraf ([@MohamedAshraf19940](https://github.com/MohamedAshraf19940)) | Domain builder B + Test lead | 5 outcome records in `BillOutcome`, `InMemoryRepository`, `InMemoryRepositoryTest`, `TestSupport` (`part1/outcomes-repo`) | 1 |
 | M4 | Mostafa Hesham ([@Mostafa-Hesham1](https://github.com/Mostafa-Hesham1)) | Service builder A | `DataLoader` (CSV loading + rejected lines), `ReminderService.message()`, `DataLoaderTest`, `MessageTest` (`part2/loading-messages`) | 2 |
 | M5 | Mohamed Mostafa ([@MuhamedMustafaRa](https://github.com/MuhamedMustafaRa)) | Service builder B | `ReminderService.decide()`, `ReminderServiceTest` (`part2/decide`) | 2 |
-| M6 | Mohamed Gamal ([@mohamedelajour](https://github.com/mohamedelajour)) | Concurrency builder | `BillerChecks` (virtual threads), hook in `run()`, `BillerChecksTest` (`part4/biller-checks`) | 4 |
 
 The exact files each person touches, the schedule and the demo split are in **[docs/TEAM_PLAN.md](docs/TEAM_PLAN.md)**.
 The full spec, rules and expected results are in **[docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md)**.
 
 ## How we work (quick rundown)
 
-1. **Waves.** Wave 1 (M2, M3) → wave 2 (M4, M5) → wave 3 (M1) → wave 4 (M6). Start coding against someone's types only after their PR is merged.
+1. **Waves.** Wave 1 (M2, M3) → wave 2 (M4, M5) → wave 3 (M1, including Part 4). Start coding against someone's types only after their PR is merged.
 2. **Signatures are decided by whoever comes first.** Your PR description ends with a **"Signatures for downstream"** section (public records/methods others will use). The next member uses them as they are. Need a change? Ask the owner.
 3. **Branch → PR → review → merge.** Never push to `main`. Your reviewer is the member who builds on your work:
-   M2→M5 · M3→M4 · M4→M1 · M5→M3 · M1→M6 · M6→M2. GitHub Actions runs `mvn test` on every PR (the **mvn test** check must be green), M3 confirms, then M1 merges.
+   M2→M5 · M3→M4 · M4→M1 · M5→M3 · M1→M2. GitHub Actions runs `mvn test` on every PR (the **mvn test** check must be green), M3 confirms, then M1 merges.
 4. **Stay in your files.** In `ReminderService.java`, touch only your own method. Do not edit `CsvFiles`, `FakeBillerGateway`, `NightReport`, the notifiers, `Customer`, `Payment`, `Repository` or `data/`.
 5. **Rules that are graded:** money is `long` piastres (never `double`); time only via the `Clock` (never `LocalDate.now()` without it); `Optional` instead of null; every switch over `BillOutcome` uses patterns and has **no `default`**; exact names from the brief.
 6. **Tests:** JUnit 5, fixed `Clock`, a `Notifier` lambda that records messages (use M3's `TestSupport`). At least 2 tests each.
 7. **Commits:** small, with meaningful messages, e.g. `Add Overdue message template`.
+
+## Pull requests and reviews
+
+Every member's work went in through a pull request reviewed by a teammate (state as of 27 Dec 2026).
+Full history: https://github.com/MohammedRamy2431/shahn-reminders/pulls?q=is%3Apr
+
+| PR | Part | Author | Reviewed by | Review | State |
+|---|---|---|---|---|---|
+| [#1](https://github.com/MohammedRamy2431/shahn-reminders/pull/1) | Setup: team roster and repo link | M1 Mohammed Nosayer | none (repo setup) | n/a | Merged 24 Dec by M1 |
+| [#2](https://github.com/MohammedRamy2431/shahn-reminders/pull/2) | Setup: GitHub Actions runs `mvn test` on every PR | M1 Mohammed Nosayer | none (repo setup) | n/a | Merged 24 Dec by M1 |
+| [#3](https://github.com/MohammedRamy2431/shahn-reminders/pull/3) | Part 1: `Biller`, `Bill` + tests | M2 Mohamed Khalifa | M5 Mohamed Mostafa | Approved 25 Dec | Merged 25 Dec by M1 |
+| [#4](https://github.com/MohammedRamy2431/shahn-reminders/pull/4) | Part 1: outcome records, `InMemoryRepository`, `TestSupport` | M3 Mohamed Ashraf | M4 Mostafa Hesham | Approved 25 Dec | Merged 26 Dec by M1 |
+| [#5](https://github.com/MohammedRamy2431/shahn-reminders/pull/5) | Part 2: `decide()` + tests | M5 Mohamed Mostafa | M3 Mohamed Ashraf | Approved 26 Dec | Merged 26 Dec by M3 |
+| [#6](https://github.com/MohammedRamy2431/shahn-reminders/pull/6) | Part 2: CSV loading, `message()` + tests | M4 Mostafa Hesham | M1 Mohammed Nosayer | Approved 27 Dec | Merged 27 Dec by M1 |
+| [#7](https://github.com/MohammedRamy2431/shahn-reminders/pull/7) | Part 2 + Part 4: `run()`, `App`, `BillerChecks` + tests | M1 Mohammed Nosayer | M2 Mohamed Khalifa | Requested | Open |
+
+Every PR had to pass the **mvn test** check before merging; `main` needs 1 approval and accepts no direct pushes.
 
 ## Done means
 `mvn -q compile exec:java` prints:
